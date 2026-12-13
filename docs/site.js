@@ -5,7 +5,11 @@ function toggleMenu(open){
   menu.setAttribute('aria-expanded',String(open));
   nav.classList.toggle('visible',open);
 }
-menu.addEventListener('click',()=>toggleMenu(!nav.classList.contains('visible')));
+menu.addEventListener('click',()=>{
+  const open=!nav.classList.contains('visible');
+  toggleMenu(open);
+  if(open) select('a',nav).focus();
+});
 document.addEventListener('click',event=>{
   if (!menu.contains(event.target)) toggleMenu(false);
 });
@@ -19,23 +23,6 @@ const layouts = document.querySelectorAll('[data-layout]');
 for(const btn of layouts) btn.addEventListener('click',()=>{
   select('.projects').className='projects '+btn.dataset.layout;
   layouts.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-});
-const dialog = select('dialog');
-for(const button of document.querySelectorAll('[data-brief]')){
-  button.addEventListener('click',()=>{
-    const article = button.closest('article');
-    select('.art', dialog).className = select('.art', article).className;
-    select('.meta',dialog).replaceWith(select('.meta',article).cloneNode(true));
-    select('#project-title').textContent=button.textContent;
-    select('#description').replaceChildren(document.getElementById(button.dataset.brief).content.cloneNode(true));
-    dialog.showModal();
-    dialog.scrollTop=0;
-  });
-}
-select('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{
-  const r=dialog.getBoundingClientRect();
-  if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close();
 });
 let timeout;
 select('.email button').addEventListener('click',async()=>{
