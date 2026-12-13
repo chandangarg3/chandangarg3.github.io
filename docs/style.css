@@ -31,7 +31,9 @@ nav a:hover,.social:hover,.text-link:hover,.footline a:hover,summary:hover{color
 .meta{font:500 .85rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;display:flex;align-items:center}
 h1{font-size:clamp(3.375rem,6.73vw,6.18rem);letter-spacing:-.061em;line-height:1.03;margin:0 0 .15em -.035em;white-space:nowrap}
 h1 span{margin-left:.015em}
-.intro p{font-size:clamp(1.125rem,1.48vw,1.37rem);letter-spacing:-.019em;line-height:1.56;max-width:min(93%,26em);color:#3d3d3a;text-wrap:pretty}
+.intro p{font-size:clamp(1.075rem,1.35vw,1.24rem);letter-spacing:-.015em;line-height:1.55;max-width:min(93%,29em);color:#3d3d3a;text-wrap:pretty}
+.intro p.purpose{font:500 clamp(1.5rem,2.2vw,2.05rem)/1.17 var(--serif);max-width:min(94%,19em);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.intro p+p{margin-top:.8em}
 .intro p a,.text-link{color:var(--ink);font-weight:550;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--accent);text-underline-offset:4px}
 .intro p a:hover{color:var(--accent)}
 .actions{display:flex;align-items:center;margin-top:2rem;gap:.5rem}
@@ -101,7 +103,8 @@ nav{grid-column:1/-1;width:100%;gap:.6rem;justify-content:space-between;font-siz
 nav a{padding:.6rem 0}
 .intro{display:flex;flex-direction:column;gap:2.2rem;padding:3.25rem 0 2.7rem;align-items:flex-start}
 h1{font-size:min(13.6vw,5rem);margin:0 0 .23em -.025em}
-.intro p{font-size:1.1rem;max-width:31em}
+.intro p{font-size:1.05rem;max-width:31em}
+.intro p.purpose{max-width:min(100%,19em);font-size:clamp(1.5rem,6.6vw,1.85rem)}
 .actions{margin-top:1.45rem}
 .actions .primary{font-size:.96rem;padding-inline:1.3rem;min-height:2.95rem}
 .assembly{width:min(100%,31rem);align-self:center}

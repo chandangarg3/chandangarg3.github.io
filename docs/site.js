@@ -49,7 +49,7 @@ if (typeof reader.showModal === 'function') {
       else {
         history.replaceState(null,'','#projects');
         select('#projects').scrollIntoView();
-        projectLinks.find(link=>link.hash==='#'+project.id)?.focus({preventScroll:true});
+        projectLinks.find(link=>link.classList.contains('project-link') && link.hash==='#'+project.id)?.focus({preventScroll:true});
       }
     }
   });
