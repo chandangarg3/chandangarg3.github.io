@@ -1,6 +1,6 @@
 # Chandan Garg
 
-Personal portfolio covering The Punjab Index, public policy, investment research and technical work.
+Personal portfolio covering The Punjab Index, public policy, behavioural finance and professional experience.
 
 ## Site
 
@@ -8,7 +8,7 @@ The entire public website lives in `docs/`. There is no server component, build 
 
 - Edit the introduction, projects and experience in `docs/index.html`.
 - The layout, colours and typography are in `docs/style.css`.
-- Gallery controls and election comparisons are in `docs/site.js`.
+- Tab navigation, gallery controls and election comparisons are in `docs/site.js`.
 - The chart uses `docs/margins.js`. Keep the downloadable `docs/margins.csv` in sync with it.
 
 ## Data and assets

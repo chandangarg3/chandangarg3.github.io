@@ -1,24 +1,60 @@
 const select = (q, root = document) => root.querySelector(q);
-const menu = select('.mobile');
+const tabs = [...document.querySelectorAll('#links a')];
+const panels = [...document.querySelectorAll('.panel')];
 const nav = select('#links');
-function toggleMenu(open){
-  menu.setAttribute('aria-expanded',String(open));
-  nav.classList.toggle('visible',open);
+nav.setAttribute('role','tablist');
+let activePanel=panels[0];
+for(const tab of tabs) tab.setAttribute('role','tab');
+for(const panel of panels) panel.setAttribute('role','tabpanel');
+
+function displaySection(hash, move = true){
+  const target=document.getElementById(hash.slice(1));
+  const next=target?.closest('.panel') || (target ? activePanel : panels[0]);
+  const changed=next!==activePanel;
+  activePanel=next;
+  for(const panel of panels) panel.hidden=panel!==next;
+  for(const tab of tabs){
+    const selected=tab.hash==='#'+next.id;
+    tab.tabIndex=selected?0:-1;
+    tab.setAttribute('aria-selected',String(selected));
+  }
+  if(target?.id==='volunteering') target.open=true;
+  if(!move) return;
+  if(!target || target===next || target.id==='top' || target.id==='investment'){
+    window.scrollTo({top:0,behavior:'instant'});
+  }else{
+    target.scrollIntoView({behavior:changed?'instant':'auto'});
+  }
 }
-menu.addEventListener('click',()=>{
-  const open=!nav.classList.contains('visible');
-  toggleMenu(open);
-  if(open) select('a',nav).focus();
+
+function activateTab(tab){
+  if(location.hash!==tab.hash) history.pushState(null,'',tab.hash);
+  displaySection(tab.hash);
+  tab.focus({preventScroll:true});
+}
+nav.addEventListener('keydown',event=>{
+  const index=tabs.indexOf(event.target);
+  if(index<0) return;
+  const keys={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1,' ':index};
+  if(!Object.hasOwn(keys,event.key)) return;
+  event.preventDefault();
+  activateTab(tabs[keys[event.key]]);
 });
 document.addEventListener('click',event=>{
-  if (!menu.contains(event.target)) toggleMenu(false);
+  if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link=event.target.closest('a[href^="#"]');
+  if(!link) return;
+  event.preventDefault();
+  if(tabs.includes(link)){activateTab(link);return;}
+  const target=document.getElementById(link.hash.slice(1));
+  if(!target) return;
+  if(location.hash!==link.hash) history.pushState(null,'',link.hash);
+  displaySection(link.hash);
+  if(!target.hasAttribute('tabindex')) target.tabIndex=-1;
+  target.focus({preventScroll:true});
 });
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && nav.classList.contains('visible')){
-    toggleMenu(false);
-    menu.focus();
-  }
-});
+window.addEventListener('hashchange',()=>displaySection(location.hash));
+displaySection(location.hash,Boolean(location.hash));
 const layouts = document.querySelectorAll('[data-layout]');
 for(const btn of layouts) btn.addEventListener('click',()=>{
   select('.projects').className='projects '+btn.dataset.layout;

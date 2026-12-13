@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Chandan Garg’s work on The Punjab Index, election data and investment decisions across generations.">
+<meta name="description" content="Chandan Garg, Punjab, India. The Punjab Index, research on financial behaviour among Indian Millennials and Gen Z, and election analysis.">
 <title>Chandan Garg</title>
 <link rel="icon" href="monogram.svg">
 <link rel="preload" href="display.ttf" as="font" type="font/ttf" crossorigin>
@@ -16,15 +16,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.6 1.5h16.8a2.1 2.1 0 0 1 2.1 2.1v16.8a2.1 2.1 0 0 1-2.1 2.1H3.6a2.1 2.1 0 0 1-2.1-2.1V3.6a2.1 2.1 0 0 1 2.1-2.1ZM5 9.4v9.9h3V9.4Zm1.5-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm4 5.1v9.9h3v-5.1c0-3 3.4-3.1 3.4 0v5.1h3v-5.9c0-5.5-5.2-4.9-6.5-2.8V9.4Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="x-mark" viewBox="0 0 24 24"><path d="M3 3h5.4L21 21h-5.4ZM20 3l-6.7 7.7M3 21l7-8"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11.2 11.2 0 0 0-3.54 21.83c.56.11.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.24-1.64-1.24-1.64-1.01-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.72 2.62 1.22 3.26.94.1-.72.39-1.22.71-1.5-2.49-.28-5.11-1.24-5.11-5.53 0-1.23.44-2.23 1.15-3.01-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.08 1.15a10.71 10.71 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.69.11 2.97.71.78 1.15 1.78 1.15 3.01 0 4.29-2.62 5.24-5.12 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.66.78.54A11.2 11.2 0 0 0 12 1Z"/></symbol>
 </svg>
 <a href="#main" class="skip">Skip to content</a>
 <header class="frame">
-<a class="logo" href="#top" aria-label="Chandan Garg home">CG<span>.</span></a>
-<nav aria-label="Portfolio" id="links"><a href="#work">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#volunteering">Volunteering</a></nav>
+<a class="logo" href="#overview" aria-label="Chandan Garg home">CG<span>.</span></a>
+<nav aria-label="Portfolio" id="links">
+<a href="#overview" id="tab-overview" aria-controls="overview">Overview</a>
+<a href="#research" id="tab-research" aria-controls="research">Research</a>
+<a href="#background" id="tab-background" aria-controls="background">Background</a>
+</nav>
 <a class="button contact" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
-<button class="mobile" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
 </header>
-<main id="main" class="frame">
+<main id="main" class="frame" tabindex="-1">
+<div class="panel" id="overview" aria-labelledby="tab-overview" tabindex="0">
 <section class="intro" aria-labelledby="name">
 <div class="intro-copy">
 <h1 id="name">Chandan Garg<span>.</span></h1>
@@ -54,23 +61,43 @@
 <article>
 <div class="art coins"></div>
 <div class="caption">
-<div class="meta">Finance</div>
-<h3>Understanding Investment Patterns</h3>
-<p>For a statistics project at Panjab University, I conducted a survey on how investment decisions vary across generations.</p>
+<div class="meta">Behavioural finance · Primary survey</div>
+<h3><a class="text-link" href="#investment">Understanding Investment Patterns</a></h3>
+<p>How do Indian Millennials and Gen Z weigh risk and decide whose advice to trust? I compared the roles of financial literacy, peer pressure and investing apps.</p>
 </div>
 </article>
 <article>
 <div class="art files"></div>
 <div class="caption">
 <div class="meta">Data analysis</div>
-<h3><a class="text-link" href="#research">Close contests in Punjab</a></h3>
+<h3><a class="text-link" href="#elections">Close contests in Punjab</a></h3>
 <p>How often does a seat come down to a few thousand votes? Compare 351 constituency results from the 2012, 2017 and 2022 Assembly elections.</p>
 </div>
 </article>
 </div>
 </section>
-<section class="split" id="research">
-<div><h2>Research</h2><p class="aside">Punjab Assembly elections<br>2012 · 2017 · 2022</p></div>
+<section class="split aim">
+<h2>My objective</h2>
+<p>I want to study how people decide which financial advice to trust and use that research to design clearer tools for comparing risks.</p>
+</section>
+</div>
+<div class="panel" id="research" aria-labelledby="tab-research" tabindex="0">
+<section class="split study" id="investment" tabindex="-1">
+<div><h2>Behavioural finance</h2><p class="aside">Primary survey · 2025<br>Panjab University, Chandigarh</p></div>
+<div>
+<h3 class="lead">How do Indian Millennials and Gen Z make financial decisions?</h3>
+<p>When friends recommend a stock or an investing app highlights a popular fund, what makes someone act on that advice?</p>
+<p>For my behavioural finance study, <em>Understanding Investment Patterns Among Indian Millennials and Gen Z</em>, I surveyed people aged 20 to 40. I compared how financial knowledge, peer pressure and the fear of missing out shaped the risks each group was willing to take.</p>
+<h4>What the comparison suggested</h4>
+<p>In the combined survey and synthetic data, Gen Z showed more willingness to try unfamiliar investments, including crypto assets. Millennials placed more emphasis on long-term planning. Higher self-rated financial literacy was also associated with holding a wider mix of investments.</p>
+<p class="sample"><strong>Study scope.</strong> I collected 51 responses through an online survey in March and April 2025, mainly in North India. The analysis also used 272 synthetic records modelled on those responses. These findings are exploratory and can’t be generalised to either generation across India.</p>
+<details><summary>Survey and analysis</summary>
+<p>The questionnaire covered investment choices, time horizons, confidence, financial knowledge and reactions to market trends. I recruited a convenience sample, primarily in Delhi NCR, Punjab, Chandigarh and Haryana.</p>
+<p>I used descriptive statistics, chi-square tests, Pearson correlations and regression, and grouped written answers by theme. The synthetic records reflect patterns in the original survey. The number of independent respondents remains 51.</p>
+</details>
+</div></section>
+<section class="split" id="elections" tabindex="-1">
+<div><h2>Election data</h2><p class="aside">Punjab Assembly elections<br>2012 · 2017 · 2022</p></div>
 <div>
 <h3 class="lead">How close were Punjab’s Assembly elections?</h3>
 <p>In 2012, 42 of Punjab’s 117 seats had a winning margin of 5,000 votes or fewer. That fell to 26 in 2017 and 16 in 2022.</p>
@@ -93,6 +120,8 @@
 <p>Source — <a class="text-link" href="https://the-punjab-index.cg1.workers.dev/en/atlas.html">The Punjab Index political atlas</a>, drawing on TCPD Indian Elections Data from Ashoka University. <a class="text-link" href="margins.csv" download>Download the results (CSV)</a>.</p>
 </details>
 </div></section>
+</div>
+<div class="panel" id="background" aria-labelledby="tab-background" tabindex="0">
 <section class="split" id="experience">
 <h2>Experience</h2>
 <div class="entries">
@@ -123,25 +152,28 @@
 </div>
 </div>
 </section>
-<section class="split" id="volunteering">
-<h2>Volunteering</h2>
-<div class="entries">
-<div>
-<h3>Freedom Employability Academy</h3><span>Jan 2026 – present</span>
-<p>I mentor secondary school students and help them explore career options.</p>
+<details class="community" id="volunteering">
+<summary>Volunteering</summary>
+<p><strong>Freedom Employability Academy</strong> · Since January 2026<br>Career mentoring for secondary school students.</p>
+<p><strong>IKSHANA</strong> · July 2023 – June 2024<br>Social media and campaign analytics for the Chandigarh team.</p>
+</details>
 </div>
-<div>
-<h3>IKSHANA</h3><span>Jul 2023 – Jun 2024</span>
-<p>I managed social media and tracked engagement for the Chandigarh team’s Cyclothon and fundraising campaigns.</p>
-</div>
-</div>
-</section>
 </main>
-<footer id="contact"><div class="frame">
-<div class="split"><h2>Get in touch<span>.</span></h2>
-<div><div class="email"><a href="mailto:chandanprof373@gmail.com">chandanprof373@gmail.com</a><button aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button><span role="status"></span></div>
+<footer id="contact" tabindex="-1"><div class="frame">
+<div class="split">
+<div><h2>Get in touch<span>.</span></h2>
+<address><svg aria-hidden="true"><use href="#pin"/></svg>Punjab, India</address>
+</div>
+<div class="contact-copy">
+<p>I welcome research collaborations and opportunities in finance, analytics and public policy. To discuss a project or suggest a source for The Punjab Index, send me a note.</p>
+<div class="email"><a href="mailto:chandanprof373@gmail.com">chandanprof373@gmail.com</a><button aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button><span role="status"></span></div>
+<div class="networks">
+<a class="social" href="https://www.linkedin.com/in/chandangargg/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+<a class="social" href="https://x.com/Chandan1Garg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#x-mark"/></svg>X (Twitter)</a>
+<a class="social" href="https://github.com/chandangarg3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+</div>
 </div></div>
-<div class="footline"><span>© Chandan Garg</span><a href="https://www.linkedin.com/in/chandangargg/">LinkedIn</a><a href="#top">Back to top</a></div>
+<div class="footline"><span>© Chandan Garg</span><a href="#top">Back to top</a></div>
 </div></footer>
 </body>
 </html>
