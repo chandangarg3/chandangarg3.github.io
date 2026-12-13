@@ -1,0 +1,8 @@
+.DS_Store
+.env*
+*.pem
+*.key
+*.pdf
+*.docx
+*.zip
+drafts/
