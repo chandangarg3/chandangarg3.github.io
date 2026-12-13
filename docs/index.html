@@ -155,7 +155,7 @@
 <p>When someone looks up a seat, “Who won the election?” and “Who represents me today?” can have different answers. I keep the election result alongside a separately dated Assembly listing so readers can tell which question each source answers.</p>
 <h3>How I build it</h3>
 <p>I decide what readers should be able to find, use AI tools to help write the code, then test and revise the pages. One check I use is whether a reader can trace a number back to its source.</p>
-<div class="destinations"><a class="button primary" href="https://the-punjab-index.cg1.workers.dev/">Visit The Punjab Index</a><a class="text-link" href="https://the-punjab-index.cg1.workers.dev/en/atlas.html">Political atlas</a><a class="text-link" href="https://the-punjab-index.cg1.workers.dev/en/ac-1.html">Sujanpur record</a></div>
+<div class="destinations"><a class="button primary" href="https://the-punjab-index.cg1.workers.dev/">Visit The Punjab Index</a><a class="text-link" href="https://the-punjab-index.cg1.workers.dev/en/atlas.html">Political atlas</a></div>
 </section>
 <section class="brief" id="investment" aria-labelledby="investment-title">
 <div class="meta">Behavioural finance · Primary survey · 2025</div>
@@ -179,9 +179,9 @@
 </div>
 <div class="seat-view">
 <label for="seat">Compare one constituency</label>
-<div class="selector"><select id="seat"></select></div>
+<div class="selector"><select id="seat"><option value="">Choose a constituency</option></select></div>
 <div id="margins" aria-live="polite"></div>
-<a class="text-link" id="seat-link" href="https://the-punjab-index.cg1.workers.dev/en/ac-1.html" target="_blank" rel="noopener">View Sujanpur on The Punjab Index</a>
+<a class="text-link" id="seat-link" hidden target="_blank" rel="noopener"></a>
 </div>
 <details><summary>Which seats were closest?</summary>
 <table><caption>Three smallest winning margins, in votes</caption><thead><tr><th>2012</th><th>2017</th><th>2022</th></tr></thead><tbody id="closest"></tbody></table></details>

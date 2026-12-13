@@ -114,8 +114,16 @@ for(const [year,results] of Object.entries(electionMargins)){
 for(const [id,{name}] of [...constituencies].sort((a,b)=>a[1].name.localeCompare(b[1].name,'en-IN'))){
   seat.add(new Option(name,String(id)));
 }
-seat.value='1';
 function showSeat(){
+  const link=select('#seat-link');
+  link.hidden=!seat.value;
+  select('#margins').hidden=!seat.value;
+  if(!seat.value){
+    link.removeAttribute('href');
+    link.textContent='';
+    select('#margins').replaceChildren();
+    return;
+  }
   const {name,years}=constituencies.get(Number(seat.value));
   const values=Object.entries(years).map(([year,margin])=>{
     const item=document.createElement('div');
@@ -125,7 +133,6 @@ function showSeat(){
     return item;
   });
   select('#margins').replaceChildren(...values);
-  const link=select('#seat-link');
   link.textContent='View '+name+' on The Punjab Index';
   link.href='https://the-punjab-index.cg1.workers.dev/en/ac-'+seat.value+'.html';
 }
