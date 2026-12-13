@@ -79,7 +79,7 @@ footer{background:#113332;color:var(--paper)}
 footer .split{border:0;align-items:start}
 .email,.footline{display:flex;align-items:center}
 .email{gap:.75rem;margin-top:0;position:relative}
-.email a{font:500 clamp(1.45rem,2.6vw,2.6rem) var(--serif);letter-spacing:-.03em}
+.email a{font:500 clamp(1.35rem,2.1vw,2.05rem) var(--serif);letter-spacing:-.03em}
 .email button{color:var(--paper);border:1px solid #809894;border-radius:50%;width:2.5rem;height:2.5rem}
 .email button:hover{background:#434341}
 .email span{position:absolute;top:100%;font-size:.95rem}
@@ -120,7 +120,7 @@ h3{font-size:1.95rem}
 .split p:not(.lead){font-size:1.05rem}
 details p{padding-right:0}
 .email{gap:.4rem}
-.email a{font-size:min(6.5vw,2rem)}
+.email a{font-size:min(5.6vw,1.65rem)}
 .footline{flex-wrap:wrap;gap:1rem 1.5rem}
 
 .footline a:last-child{margin-left:auto}
@@ -194,13 +194,16 @@ th,td{padding:.65rem .4rem .65rem 0;vertical-align:top;border-bottom:1px solid v
 [hidden]{display:none!important}
 nav a{position:relative}
 .community{border-block:1px solid var(--line);margin-top:1.5rem}
-.community summary{font:550 1.07rem/1.5 DM,Arial,sans-serif;letter-spacing:0;padding:1rem 2rem 1rem 0}
+.community h3{font:550 1.07rem/1.5 DM,Arial,sans-serif;letter-spacing:0;margin:1rem 0}
 .split .community p:not(.lead){padding-bottom:1.25rem;font-size:1rem}
 address,.networks{display:flex;align-items:center;flex-wrap:wrap}
 address{gap:.5rem;font-style:normal;color:#e0ded5;margin-top:.8rem}
-address svg{color:#ff8e68}
+address svg,.email-label svg{color:#ff8e68}
 footer .split .contact-copy p{color:#e8e7e1;max-width:36em}
-.email{margin:1.35rem 0 1.6rem}
+.email-label{display:flex;align-items:center;gap:.5rem;margin:1.35rem 0 .3rem;font:550 1rem/1.5 DM,Arial,sans-serif;letter-spacing:0}
+.email{margin:0 0 1.6rem}
+.email a{overflow-wrap:anywhere}
+.email button{flex:none}
 .networks{gap:.1rem 2rem}
 .networks a:hover,.footline a:hover{color:#ff9876}
 .actions{flex-wrap:wrap}

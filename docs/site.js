@@ -24,7 +24,6 @@ if (typeof reader.showModal === 'function') {
       return;
     }
     if(reader.open) reader.close();
-    if(target?.id==='volunteering') target.open=true;
   }
   for(const link of projectLinks){
     link.addEventListener('click',event=>{
