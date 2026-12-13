@@ -139,3 +139,59 @@ function showSeat(){
 }
 seat.addEventListener('change',showSeat);
 showSeat();
+
+// Each question is paired with an illustration. Manual navigation stops the loop.
+(() => {
+  const reel = select('.interests');
+  const plates = [...reel.querySelectorAll('.plate')];
+  const captions = select('.questions', reel);
+  const questions = [...captions.children];
+  const controls = select('.reel-controls', reel);
+  const [previous, play, next] = controls.querySelectorAll('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = true;
+  let current = 0;
+  let timer;
+
+  function sync() {
+    clearTimeout(timer);
+    const idle = document.hidden || !visible || reader.open;
+    reel.classList.toggle('idle', idle);
+    reel.classList.toggle('paused', paused);
+    play.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    captions.setAttribute('aria-live', paused ? 'polite' : 'off');
+    if (!paused && !idle) timer = setTimeout(() => move(1), 7500);
+  }
+
+  function move(step, manual = false) {
+    if (manual) paused = true;
+    current = (current + step + plates.length) % plates.length;
+    sync();
+    plates.forEach((plate, i) => {
+      plate.classList.toggle('current', i === current);
+      questions[i].hidden = i !== current;
+    });
+  }
+
+  function holdQuestion() {
+    paused = true;
+    sync();
+  }
+  captions.addEventListener('focusin', holdQuestion);
+  captions.addEventListener('click', holdQuestion);
+  previous.addEventListener('click', () => move(-1, true));
+  next.addEventListener('click', () => move(1, true));
+  play.addEventListener('click', () => { paused = !paused; sync(); });
+  motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(sync).observe(reader, {attributes: true, attributeFilter: ['open']});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(reel);
+  }
+  controls.hidden = false;
+  sync();
+})();
