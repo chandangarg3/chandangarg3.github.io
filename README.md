@@ -8,7 +8,7 @@ The entire public website lives in `docs/`. There is no server component, build 
 
 - Edit the introduction, projects and experience in `docs/index.html`.
 - The layout, colours and typography are in `docs/style.css`.
-- Tab navigation, gallery controls and election comparisons are in `docs/site.js`.
+- Project dialogs, gallery controls and election comparisons are in `docs/site.js`.
 - The chart uses `docs/margins.js`. Keep the downloadable `docs/margins.csv` in sync with it.
 
 ## Data and assets

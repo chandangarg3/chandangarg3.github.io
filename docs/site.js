@@ -1,60 +1,62 @@
 const select = (q, root = document) => root.querySelector(q);
-const tabs = [...document.querySelectorAll('#links a')];
-const panels = [...document.querySelectorAll('.panel')];
-const nav = select('#links');
-nav.setAttribute('role','tablist');
-let activePanel=panels[0];
-for(const tab of tabs) tab.setAttribute('role','tab');
-for(const panel of panels) panel.setAttribute('role','tabpanel');
+// Keep each project address shareable, including the old research links.
+const reader = select('#reader');
+const library = select('#briefs');
+const body = select('#reader-body');
+const projectLinks = [...document.querySelectorAll('a[href^="#"]')].filter(
+  link => document.getElementById(link.hash.slice(1))?.classList.contains('brief')
+);
+if (typeof reader.showModal === 'function') {
+  library.hidden = true;
+  for(const link of projectLinks) link.setAttribute('aria-haspopup','dialog');
 
-function displaySection(hash, move = true){
-  const target=document.getElementById(hash.slice(1));
-  const next=target?.closest('.panel') || (target ? activePanel : panels[0]);
-  const changed=next!==activePanel;
-  activePanel=next;
-  for(const panel of panels) panel.hidden=panel!==next;
-  for(const tab of tabs){
-    const selected=tab.hash==='#'+next.id;
-    tab.tabIndex=selected?0:-1;
-    tab.setAttribute('aria-selected',String(selected));
+  function showProject(project){
+    if (body.firstElementChild) library.append(body.firstElementChild);
+    body.append(project);
+    reader.setAttribute('aria-labelledby',project.id+'-title');
+    if(!reader.open) reader.showModal();
+    reader.scrollTop = 0;
   }
-  if(target?.id==='volunteering') target.open=true;
-  if(!move) return;
-  if(!target || target===next || target.id==='top' || target.id==='investment'){
-    window.scrollTo({top:0,behavior:'instant'});
-  }else{
-    target.scrollIntoView({behavior:changed?'instant':'auto'});
+  function followAddress(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target?.classList.contains('brief')){
+      showProject(target);
+      return;
+    }
+    if(reader.open) reader.close();
+    if(target?.id==='volunteering') target.open=true;
   }
+  for(const link of projectLinks){
+    link.addEventListener('click',event=>{
+      if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({project:true},'',link.hash);
+      followAddress();
+    });
+  }
+  select('.reader-tools button').addEventListener('click',()=>reader.close());
+  reader.addEventListener('click',event=>{
+    if(event.target!==reader) return;
+    const box=reader.getBoundingClientRect();
+    if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) reader.close();
+  });
+  reader.addEventListener('close',()=>{
+    if(reader.open) return;
+    const project=body.firstElementChild;
+    if(!project) return;
+    library.append(project);
+    if(location.hash==='#'+project.id){
+      if(history.state?.project) history.back();
+      else {
+        history.replaceState(null,'','#projects');
+        select('#projects').scrollIntoView();
+        projectLinks.find(link=>link.hash==='#'+project.id)?.focus({preventScroll:true});
+      }
+    }
+  });
+  window.addEventListener('hashchange',followAddress);
+  followAddress();
 }
-
-function activateTab(tab){
-  if(location.hash!==tab.hash) history.pushState(null,'',tab.hash);
-  displaySection(tab.hash);
-  tab.focus({preventScroll:true});
-}
-nav.addEventListener('keydown',event=>{
-  const index=tabs.indexOf(event.target);
-  if(index<0) return;
-  const keys={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1,' ':index};
-  if(!Object.hasOwn(keys,event.key)) return;
-  event.preventDefault();
-  activateTab(tabs[keys[event.key]]);
-});
-document.addEventListener('click',event=>{
-  if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const link=event.target.closest('a[href^="#"]');
-  if(!link) return;
-  event.preventDefault();
-  if(tabs.includes(link)){activateTab(link);return;}
-  const target=document.getElementById(link.hash.slice(1));
-  if(!target) return;
-  if(location.hash!==link.hash) history.pushState(null,'',link.hash);
-  displaySection(link.hash);
-  if(!target.hasAttribute('tabindex')) target.tabIndex=-1;
-  target.focus({preventScroll:true});
-});
-window.addEventListener('hashchange',()=>displaySection(location.hash));
-displaySection(location.hash,Boolean(location.hash));
 const layouts = document.querySelectorAll('[data-layout]');
 for(const btn of layouts) btn.addEventListener('click',()=>{
   select('.projects').className='projects '+btn.dataset.layout;
