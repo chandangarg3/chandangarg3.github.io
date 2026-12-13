@@ -79,7 +79,9 @@ select('.email button').addEventListener('click',async()=>{
 const limit=select('#limit');
 const formatVotes=value=>Number(value).toLocaleString('en-IN');
 function drawMargins(){
-  select('#cutoff').textContent=formatVotes(limit.value)+' votes';
+  const cutoffLabel = formatVotes(limit.value) + ' votes';
+  select('#cutoff').textContent = cutoffLabel;
+  limit.setAttribute('aria-valuetext', cutoffLabel);
   const bars=Object.entries(electionMargins).map(([year,seats])=>{
     const n=seats.filter(([margin])=>margin<=Number(limit.value)).length;
     const bar=document.createElement('div');
