@@ -37,8 +37,8 @@ h1 span{margin-left:.015em}
 .intro p a:hover{color:var(--accent)}
 .actions{display:flex;align-items:center;margin-top:2rem;gap:.5rem}
 .actions .primary{margin-right:.75rem}
-.social{width:2.6rem;height:2.75rem;display:grid;place-items:center}
-.social svg{width:1.5rem;height:1.5rem}
+.social{height:2.75rem;display:inline-flex;align-items:center;gap:.45rem;font-weight:550}
+.social svg{width:1.28rem;height:1.28rem}
 #work,.split{border-top:1px solid var(--line);padding:clamp(3rem,4.2vw,4.5rem) 0 clamp(4rem,6vw,6.5rem)}
 #work{padding-top:clamp(2.65rem,3.4vw,3.35rem)}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem}
@@ -183,7 +183,7 @@ th,td{padding:.65rem .4rem .65rem 0;vertical-align:top;border-bottom:1px solid v
 .caption h3 a{font:inherit;letter-spacing:inherit;text-underline-offset:.13em}
 .caption h3 a:after{content:"";position:absolute;inset:0 0 auto 0;aspect-ratio:1.82}
 .list .caption h3 a:after{display:none}
-.grid article:first-child:has(h3 a:hover) .index-art{box-shadow:0 0 0 1px #c5a15a}
+.grid article:has(h3 a:hover) .art{box-shadow:0 0 0 1px #c5a15a}
 @media(max-width:760px){
   .grid .index-art picture{background:url(punjab-index.png) center / contain no-repeat}
   .grid .index-art img{display:none}
