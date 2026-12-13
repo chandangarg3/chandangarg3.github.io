@@ -38,8 +38,8 @@ h1 span{margin-left:.015em}
 .actions .primary{margin-right:.75rem}
 .social{height:2.75rem;display:inline-flex;align-items:center;gap:.45rem;font-weight:550}
 .social svg{width:1.28rem;height:1.28rem}
-#work,.split{border-top:1px solid var(--line);padding:clamp(3rem,4.2vw,4.5rem) 0 clamp(4rem,6vw,6.5rem)}
-#work{padding-top:clamp(2.65rem,3.4vw,3.35rem)}
+#projects,.split{border-top:1px solid var(--line);padding:clamp(3rem,4.2vw,4.5rem) 0 clamp(4rem,6vw,6.5rem)}
+#projects{padding-top:clamp(2.65rem,3.4vw,3.35rem)}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem}
 h2{font-size:clamp(2.6rem,3.8vw,3.65rem);letter-spacing:-.052em}
 .section-head h2{padding-top:.12em}
@@ -125,7 +125,7 @@ details p{padding-right:0}
 .footline{flex-wrap:wrap;gap:1rem 1.5rem}
 
 .footline a:last-child{margin-left:auto}
-#work{padding-top:2.3rem}
+#projects{padding-top:2.3rem}
 .toggle button{width:2.2rem}
 }
 @media(max-width:380px){
