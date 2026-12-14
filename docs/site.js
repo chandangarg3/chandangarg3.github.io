@@ -195,3 +195,14 @@ showSeat();
   controls.hidden = false;
   sync();
 })();
+
+// Keep the homepage URL clean and preserve the current project layout.
+for (const link of document.querySelectorAll('.logo, .footline a')) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.href !== link.href) history.pushState(null, '', link.href);
+    document.querySelector('.logo').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
+}
